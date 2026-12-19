@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "XchangeMind",
+    "slug": "xchangemind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#141414",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#141414"
+      }
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
