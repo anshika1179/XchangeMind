@@ -96,15 +96,17 @@ export default function SkillsScreen() {
 
       {tab === 'add' && (
         <View>
-          <Input placeholder="Skill Name (e.g. React Native)" value={skillName} onChangeText={setSkillName} />
-          <Input placeholder="Category (e.g. Mobile Dev)" value={category} onChangeText={setCategory} />
+          <Input label="Skill Name" placeholder="Skill Name (e.g. React Native)" value={skillName} onChangeText={setSkillName} />
+          <Input label="Category" placeholder="Category (e.g. Mobile Dev)" value={category} onChangeText={setCategory} />
           <Input
+            label="Session Price (₹)"
             placeholder="Session Price (₹)"
             value={sessionPrice}
             onChangeText={setSessionPrice}
             keyboardType="numeric"
           />
           <Input
+            label="Duration (minutes)"
             placeholder="Duration (minutes)"
             value={sessionDuration}
             onChangeText={setSessionDuration}

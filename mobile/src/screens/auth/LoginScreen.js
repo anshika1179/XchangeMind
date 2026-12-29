@@ -24,6 +24,7 @@ export default function LoginScreen({ navigation }) {
       <Text style={styles.subtitle}>Learn Together. Teach Together. Grow Together.</Text>
 
       <Input
+        label="Email"
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
@@ -31,6 +32,7 @@ export default function LoginScreen({ navigation }) {
         keyboardType="email-address"
       />
       <Input
+        label="Password"
         placeholder="Password"
         value={password}
         onChangeText={setPassword}

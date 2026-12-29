@@ -76,6 +76,7 @@ export default function ProfileScreen() {
 
       <Text style={styles.sectionTitle}>About</Text>
       <Input
+        label="About"
         placeholder="Tell peers about your background, interests, or teaching style"
         value={about}
         onChangeText={setAbout}
@@ -92,6 +93,9 @@ export default function ProfileScreen() {
             <TouchableOpacity
               key={option.value}
               onPress={() => setGender(option.value)}
+              accessibilityRole="button"
+              accessibilityLabel={option.label}
+              accessibilityState={{ selected }}
               style={[styles.chip, selected && styles.chipSelected]}
             >
               <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
@@ -103,8 +107,9 @@ export default function ProfileScreen() {
       </View>
 
       <Text style={styles.sectionTitle}>Dual Skill Profile</Text>
-      <Input placeholder="College / University" value={college} onChangeText={setCollege} />
+      <Input label="College / University" placeholder="College / University" value={college} onChangeText={setCollege} />
       <Input
+        label="Skills I Can Teach"
         placeholder="Skills I Can Teach (e.g. Python, SQL)"
         value={teachSkills}
         onChangeText={setTeachSkills}
@@ -121,6 +126,7 @@ export default function ProfileScreen() {
 
       {showLearnSkills && (
         <Input
+          label="Skills I Want to Learn"
           placeholder="Skills I Want to Learn (e.g. UI/UX, React)"
           value={learnSkills}
           onChangeText={setLearnSkills}
@@ -160,9 +166,12 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   chip: {
-    paddingVertical: SPACING.xs + 2,
+    minHeight: 44,
+    paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.md,
     borderRadius: RADIUS.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: COLORS.charcoalLight,
     borderWidth: 1,
     borderColor: COLORS.charcoalBorder,

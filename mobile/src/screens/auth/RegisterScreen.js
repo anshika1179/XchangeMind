@@ -25,9 +25,10 @@ export default function RegisterScreen({ navigation }) {
       <Text style={styles.title}>Join XchangeMind</Text>
       <Text style={styles.subtitle}>Create your student skill-exchange profile</Text>
 
-      <Input placeholder="Full Name" value={name} onChangeText={setName} />
-      <Input placeholder="College / University" value={college} onChangeText={setCollege} />
+      <Input label="Full Name" placeholder="Full Name" value={name} onChangeText={setName} />
+      <Input label="College / University" placeholder="College / University" value={college} onChangeText={setCollege} />
       <Input
+        label="Email"
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
@@ -35,6 +36,7 @@ export default function RegisterScreen({ navigation }) {
         keyboardType="email-address"
       />
       <Input
+        label="Password"
         placeholder="Password"
         value={password}
         onChangeText={setPassword}

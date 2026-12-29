@@ -1,18 +1,28 @@
 import React from 'react';
-import { TextInput, StyleSheet } from 'react-native';
+import { Text, TextInput, StyleSheet } from 'react-native';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 
-export default function Input({ style, ...props }) {
+export default function Input({ label, style, ...props }) {
   return (
-    <TextInput
-      placeholderTextColor={COLORS.textSecondary}
-      style={[styles.input, style]}
-      {...props}
-    />
+    <>
+      {label ? <Text style={styles.label}>{label}</Text> : null}
+      <TextInput
+        placeholderTextColor={COLORS.textSecondary}
+        accessibilityLabel={label || props.placeholder}
+        style={[styles.input, style]}
+        {...props}
+      />
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  label: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: COLORS.cream,
+    marginBottom: SPACING.xs,
+  },
   input: {
     backgroundColor: COLORS.charcoalLight,
     color: COLORS.cream,
