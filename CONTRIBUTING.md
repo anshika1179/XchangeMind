@@ -63,14 +63,15 @@ What does not count: reformatting whole files, renaming things with no reason, c
 
 Do these steps in this order. Skipping a step is the most common reason a PR gets sent back.
 
-1. **Read the README first.** The [README](https://github.com/anshika1179/XchangeMind#readme) explains what the project does, the stack and how the two folders fit together. You cannot fix something you have not read about.
-2. **Understand the codebase before you touch it.** Open `backend/` and `mobile/` and find where the feature you picked lives. Read the route, the model, and the screen that calls it. The [Project structure](#project-structure) and [API overview](#api-overview) sections below are the map. If you cannot find the code for your issue, ask in the issue before you start.
-3. **Pick an issue and get assigned.** Choose an issue with the `woc-2027` label, comment with your plan, and wait until it is assigned to you. Do not start coding before that.
-4. **Set up the project locally.** Follow [Local setup](#local-setup) and get both the backend and the mobile app running before you change any code. A contributor whose setup does not run cannot verify their own fix.
-5. **Work on the issue only.** Create a branch as described in [Branch naming](#branch-naming), change only what the issue asks for, and commit as described in [Commit messages](#commit-messages).
-6. **Test your change and take screenshots.** Run the checks in [Testing and verifying your change](#testing-and-verifying-your-change). For any change that affects a screen, attach before and after screenshots, or a short screen recording. A UI change without a screenshot is not accepted.
-7. **Open a PR with a proper description.** Use the [Pull request rules](#pull-request-rules) below. The description must say what the issue was, what you changed and where, how you tested it, the screenshots, `Closes #<issue number>`, and anything you are unsure about.
-8. **Reply to the review.** Fix what the reviewer asks for, push to the same branch, and reply in the PR. Do not close the PR and open a new one for the same issue.
+1. **Star this repository and follow [@anshika1179](https://github.com/anshika1179) on GitHub.** It takes a second, it helps the project get seen by other students, and following me is how you will notice new `woc-2027` issues when they open.
+2. **Read the README first.** The [README](https://github.com/anshika1179/XchangeMind#readme) explains what the project does, the stack and how the two folders fit together. You cannot fix something you have not read about.
+3. **Understand the codebase before you touch it.** Open `backend/` and `mobile/` and find where the feature you picked lives. Read the route, the model, and the screen that calls it. The [Project structure](#project-structure) and [API overview](#api-overview) sections below are the map. If you cannot find the code for your issue, ask in the issue before you start.
+4. **Pick an issue and get assigned.** Choose an issue with the `woc-2027` label, comment with your plan, and wait until it is assigned to you. Do not start coding before that.
+5. **Set up the project locally.** Follow [Local setup](#local-setup) and get both the backend and the mobile app running before you change any code. A contributor whose setup does not run cannot verify their own fix.
+6. **Work on the issue only.** Create a branch as described in [Branch naming](#branch-naming), change only what the issue asks for, and commit as described in [Commit messages](#commit-messages).
+7. **Test your change and take screenshots.** Run the checks in [Testing and verifying your change](#testing-and-verifying-your-change). For any change that affects a screen, attach before and after screenshots, or a short screen recording. A UI change without a screenshot is not accepted.
+8. **Open a PR with a proper description.** Use the [Pull request rules](#pull-request-rules) below. The description must say what the issue was, what you changed and where, how you tested it, the screenshots, `Closes #<issue number>`, and anything you are unsure about.
+9. **Reply to the review.** Fix what the reviewer asks for, push to the same branch, and reply in the PR. Do not close the PR and open a new one for the same issue.
 
 ---
 
