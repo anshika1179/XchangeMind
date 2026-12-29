@@ -92,6 +92,9 @@ export default function ProfileScreen() {
             <TouchableOpacity
               key={option.value}
               onPress={() => setGender(option.value)}
+              accessibilityRole="button"
+              accessibilityLabel={option.label}
+              accessibilityState={{ selected }}
               style={[styles.chip, selected && styles.chipSelected]}
             >
               <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
@@ -160,7 +163,9 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.md,
   },
   chip: {
-    paddingVertical: SPACING.xs + 2,
+    paddingVertical: SPACING.md,
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: SPACING.md,
     borderRadius: RADIUS.lg,
     backgroundColor: COLORS.charcoalLight,

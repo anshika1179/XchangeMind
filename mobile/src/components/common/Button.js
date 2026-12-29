@@ -2,11 +2,15 @@ import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { COLORS, RADIUS, SPACING } from '../../constants/theme';
 
-export default function Button({ title, onPress, variant = 'primary', style }) {
+export default function Button({ title, onPress, variant = 'primary', style, disabled, accessibilityLabel }) {
   const isPrimary = variant === 'primary';
   return (
     <TouchableOpacity
       onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel || title}
+      accessibilityState={{ disabled: !!disabled }}
       activeOpacity={0.85}
       style={[
         styles.button,
@@ -26,6 +30,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm + 4,
     paddingHorizontal: SPACING.lg,
     borderRadius: RADIUS.md,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
