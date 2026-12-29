@@ -88,7 +88,7 @@ Do these steps in this order. Skipping a step is the most common reason a PR get
 
 A few rules that keep the queue fair:
 
-- Work on **one issue at a time**. Finish it, then pick the next one.
+- You can hold at most **two assigned issues at a time**. Finish them before asking for another. A third assignment is removed automatically and you will be told why.
 - If an issue is assigned to you and there is no PR or update for **3 days**, I may unassign it and give it to someone else. Tell me in the issue if you need more time.
 - If you cannot continue, comment on the issue so it can be released. That is not a problem, it is helpful.
 
@@ -370,6 +370,7 @@ Do not write messages like `update`, `changes`, `final`, `done`, `fixes` or `my 
 10. **Write code you can explain.** If a reviewer asks "why this line?", you should be able to answer. Copy-pasted code that you cannot explain will be closed.
 11. **Spam PRs are closed without merge.** That includes typo-only PRs made only to get a merged PR count, whitespace changes, and PRs that do nothing the issue asked for. Such PRs are also reported to the ECWoC team, as the program rules require.
 12. **Do not merge your own PR** and do not force push after a review has started unless you are asked to.
+13. **An unassigned PR is closed automatically.** When you open a PR, a workflow checks the issue it links. If that issue is not assigned to you, the PR is closed with a comment. This is not a punishment, it keeps two people from doing the same work. Comment on the issue with your plan, wait for the assignment, then open the PR.
 
 ---
 
