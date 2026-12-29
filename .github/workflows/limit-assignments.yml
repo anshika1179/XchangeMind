@@ -1,0 +1,78 @@
+name: Limit issue assignments
+on:
+  issues:
+    types: [assigned]
+permissions:
+  issues: write
+jobs:
+  enforce-assignment-limit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce two open issues per contributor
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GH_PAT }}
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const assignee = context.payload.assignee;
+            if (!issue || issue.state !== 'open' || !assignee?.login) return;
+            
+            const hasProgramLabel = (issue.labels || []).some(
+              (label) => String(label.name || '').toLowerCase() === 'woc-2027',
+            );
+            if (!hasProgramLabel) return;
+            
+            const assigneeLogin = assignee.login;
+            if (assigneeLogin.toLowerCase() === owner.toLowerCase()) return;
+            
+            let permission = 'none';
+            let roleName = '';
+            try {
+              const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner,
+                repo,
+                username: assigneeLogin,
+              });
+              permission = String(data.permission || 'none').toLowerCase();
+              roleName = String(data.role_name || '').toLowerCase();
+            } catch (error) {
+              if (error.status !== 404) {
+                core.warning('Could not verify the assignee\'s repository permission; leaving the assignment unchanged.');
+                return;
+              }
+            }
+            
+            const privilegedRoles = ['admin', 'maintain', 'write'];
+            if (privilegedRoles.includes(permission) || privilegedRoles.includes(roleName)) return;
+            
+            const assignedIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              labels: 'woc-2027',
+              assignee: assigneeLogin,
+              per_page: 100,
+            });
+            const otherOpenIssues = assignedIssues.filter(
+              (item) =>
+                !item.pull_request &&
+                item.state === 'open' &&
+                item.number !== issue.number &&
+                (item.labels || []).some((label) => String(label.name || '').toLowerCase() === 'woc-2027'),
+            );
+            
+            if (otherOpenIssues.length < 2) return;
+            
+            await github.rest.issues.removeAssignees({
+              owner,
+              repo,
+              issue_number: issue.number,
+              assignees: [assigneeLogin],
+            });
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issue.number,
+              body: 'You already have two open woc-2027 issues assigned to you. Please finish those first, then comment here to request this issue again.',
+            });
