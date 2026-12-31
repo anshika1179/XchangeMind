@@ -14,7 +14,7 @@ jobs:
       - name: Close pull requests whose author is not assigned
         uses: actions/github-script@v7
         with:
-          github-token: ${{ github.token }}
+          github-token: ${{ secrets.GH_PAT }}
           script: |
             const { owner, repo } = context.repo;
             const privilegedRoles = ['admin', 'maintain', 'write'];
