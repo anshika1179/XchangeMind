@@ -18,6 +18,7 @@ The platform also incorporates secure advance payments, verified ratings, reward
 - [Our Solution](#our-solution)
 - [Project Objectives](#project-objectives)
 - [Key Features](#key-features)
+- [Implementation Status](#implementation-status)
 - [How XchangeMind Works](#how-xchangemind-works)
 - [User Roles](#user-roles)
 - [Technology Stack](#technology-stack)
@@ -215,6 +216,29 @@ XchangeMind provides value to both participants.
 
 ---
 
+## Implementation Status
+
+The sections above describe the full product vision. This table labels what exists in the code today, so contributors can tell built features from planned ones.
+
+| Feature | Status | Where it lives |
+|---|---|---|
+| Student registration and profile management | Done | `backend/src/controllers/authController.js`, `backend/src/controllers/userController.js`, `mobile/src/screens/auth/`, `mobile/src/screens/profile/` |
+| Dual skill system (teach / learn) | Done | `teachSkills` / `learnSkills` on `backend/src/models/User.js`, `backend/src/routes/skillRoutes.js`, `mobile/src/screens/skills/` |
+| Intelligent skill matching | Partial | `backend/src/services/matchingService.js` matches on teach/learn skill overlap only; availability, ratings and budget are not used yet |
+| Session scheduling and bookings | Partial | `backend/src/controllers/bookingController.js` (create, list, confirm, cancel); no availability-slot validation or booking notifications yet |
+| Secure advance payments | Partial | `backend/src/controllers/paymentController.js` records payments and the commission split; it is a stub with no Razorpay gateway call or signature verification yet |
+| Transparent cancellation policy | Partial | Booking cancellation endpoint plus the 50% calculation in `backend/src/services/refundService.js`; refunds are not processed through a gateway yet |
+| Verified ratings and reviews | Partial | `backend/src/controllers/reviewController.js` requires an attended booking and prevents duplicate reviews; there is no endpoint to mark attendance yet |
+| Rating-based rewards | Partial | Rewards are issued on review and can be listed/redeemed (`backend/src/controllers/rewardController.js`); applying the discount to a booking payment is not wired yet |
+| New teacher boost | Partial | Commission waiver flag in `backend/src/services/paymentService.js`; eligibility, visibility boost and introductory pricing are not implemented yet |
+| Privacy by design | Partial | JWT auth, bcrypt password hashing, and matching results exclude password/email; in-app chat and session links do not exist yet |
+| Admin panel | Planned | Admin role and `backend/src/middleware/adminMiddleware.js` exist, but the middleware is not mounted and there are no admin routes or screens |
+| Push notifications | Planned | `backend/src/models/Notification.js` and `backend/src/services/notificationService.js` exist, but the service is not imported anywhere and there is no Firebase code |
+| In-app chat | Planned | Socket.IO is set up in `backend/src/sockets/index.js` with join rooms only; no message events or chat screens yet |
+| Video sessions | Planned | No Jitsi Meet or session-link code yet |
+
+External services follow the same rule in the Technology Stack table below: a service is only labelled Done when the code actually calls it.
+
 ## How XchangeMind Works
 
 The application follows a simple learning and teaching cycle.
@@ -278,24 +302,24 @@ Responsibilities include:
 
 XchangeMind uses a modern JavaScript-based full-stack architecture.
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| Mobile Application | React Native | Cross-platform mobile development |
-| Mobile Framework | Expo | Development and application builds |
-| Navigation | React Navigation | Screen navigation |
-| Backend | Node.js | Server-side runtime |
-| API Framework | Express.js | REST API development |
-| Database | MongoDB | Persistent data storage |
-| ODM | Mongoose | Database schema and operations |
-| Authentication | JWT | Secure user authentication |
-| Password Security | bcrypt | Password hashing |
-| Real-Time Communication | Socket.IO | Live notifications and messaging |
-| Payment Gateway | Razorpay | Online payments and refunds |
-| Push Notifications | Firebase Cloud Messaging | Mobile push notifications |
-| Video Sessions | Jitsi Meet | Online learning sessions |
-| Image Storage | Cloudinary | Profile image storage |
-| API Testing | Postman | API development and testing |
-| Version Control | Git and GitHub | Source code management |
+| Layer | Technology | Purpose | Status |
+|---|---|---|---|
+| Mobile Application | React Native | Cross-platform mobile development | Done |
+| Mobile Framework | Expo | Development and application builds | Done |
+| Navigation | React Navigation | Screen navigation | Done |
+| Backend | Node.js | Server-side runtime | Done |
+| API Framework | Express.js | REST API development | Done |
+| Database | MongoDB | Persistent data storage | Done |
+| ODM | Mongoose | Database schema and operations | Done |
+| Authentication | JWT | Secure user authentication | Done |
+| Password Security | bcrypt | Password hashing | Done |
+| Real-Time Communication | Socket.IO | Live notifications and messaging | Partial — connection rooms only, no messaging yet |
+| Payment Gateway | Razorpay | Online payments and refunds | Planned — package installed, not called yet |
+| Push Notifications | Firebase Cloud Messaging | Mobile push notifications | Planned — no Firebase code yet |
+| Video Sessions | Jitsi Meet | Online learning sessions | Planned — no video session code yet |
+| Image Storage | Cloudinary | Profile image storage | Planned — config file exists, nothing imports it yet |
+| API Testing | Postman | API development and testing | In use for manual API testing |
+| Version Control | Git and GitHub | Source code management | In use |
 
 ---
 
@@ -664,8 +688,8 @@ The backend exposes REST APIs for communication with the mobile application.
 | Bookings | /api/bookings | GET | Fetch bookings |
 | Bookings | /api/bookings/:id/confirm | PATCH | Confirm booking |
 | Bookings | /api/bookings/:id/cancel | PATCH | Cancel booking |
-| Payments | /api/payments/create-order | POST | Create payment order |
-| Payments | /api/payments/verify | POST | Verify payment |
+| Payments | /api/payments/create-order | POST | Create payment order (stub — no gateway call yet) |
+| Payments | /api/payments/verify | POST | Verify payment (stub — no gateway call yet) |
 | Reviews | /api/reviews | POST | Submit review |
 | Rewards | /api/rewards | GET | View earned rewards |
 | Rewards | /api/rewards/redeem | POST | Redeem discount |
@@ -792,6 +816,10 @@ FIREBASE_PROJECT_ID=your_firebase_project_id
 ```
 
 Never commit your actual `.env` file or expose API secrets in the mobile application.
+
+## Running the Application
+
+With dependencies installed and environment variables configured, start the backend and the Expo development server:
 
 ### 4. Start the Backend Server
 
